@@ -1,0 +1,96 @@
+<script>
+(function() {
+  'use strict';
+
+  /* ---------------------- CONTEXTO DE PÁGINA ---------------------- */
+  var path = (location.pathname || '').toLowerCase();
+  var isEditPage = /\/event\/editlot/.test(path) || /\/admin/.test(path);
+  var isLotDetails = /\/event\/lotdetails/.test(path);
+  var isPublicPage = !isEditPage;
+
+  /* ------------------------- UTILIDADES --------------------------- */
+  var qsa = function(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var norm = function(s) { return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); };
+
+  /* 0) SALVAVIDAS */
+  if (isEditPage) { return; }
+
+  /* 1) FORMATO DE FECHA */
+  (function prettifyDates(){var dias='lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo';var meses='enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre';var rxLongDate=new RegExp('(?:'+dias+')\\s*,?\\s*\\d{1,2}\\s+de\\s+(?:'+meses+')\\s+de\\s+\\d{4}','i');var QUOTES="[\\u2018\\u2019\\u201C\\u201D\\u2032\\u2033\\u275B\\u275C'`´\"]";function cleanDateText(txt){if(!txt)return null;var looksDate=rxLongDate.test(norm(txt))||/\bSAPT\b/.test(txt)||new RegExp(QUOTES+"\\s*de\\s*"+QUOTES,"i").test(txt)||/\d{4}\s+\d{1,2}:\d{2}/.test(txt);if(!looksDate)return null;var out=txt;var rxQuotedDe=new RegExp(QUOTES+"\\s*de\\s*"+QUOTES,"gi");out=out.replace(rxQuotedDe,' de ');out=out.replace(/\bSAPT\b/gi,'');var yaConPunto=/\d{4}\.\s+\d{1,2}:\d{2}/.test(out);var sinPunto=/\d{4}\s+\d{1,2}:\d{2}/.test(out);if(!yaConPunto&&sinPunto){out=out.replace(/(\d{4})\s+(\d{1,2}:\d{2})/,'$1. $2')}out=out.replace(/\s{2,}/g,' ').trim();return out!==txt?out:null}function fixNodeText(el){if(!el||el.childNodes.length!==1)return;var n=el.childNodes[0];if(n.nodeType!==3)return;if((n.nodeValue||'').length>160)return;var fixed=cleanDateText(n.nodeValue);if(fixed!=null)n.nodeValue=fixed}function walk(root){(root||document.body).querySelectorAll('*').forEach(fixNodeText)}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){walk()})}else{walk()}var mo=new MutationObserver(function(muts){muts.forEach(function(m){if(m.type==='characterData'){fixNodeText(m.target.parentElement||m.target)}else if(m.addedNodes&&m.addedNodes.length){m.addedNodes.forEach(function(node){if(node.nodeType===3){var fakeEl=document.createElement('span');fakeEl.appendChild(node.cloneNode(true));fixNodeText(fakeEl);if(fakeEl.firstChild.nodeValue!==node.nodeValue){node.nodeValue=fakeEl.firstChild.nodeValue}}else if(node.nodeType===1){walk(node)}})}});mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true});var retries=12;var iv=setInterval(function(){walk();if(--retries<=0)clearInterval(iv)},1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)walk()})})();
+
+  /* 2) ESTILOS VISUALES */
+  (function panelLook() {
+    if (!isPublicPage) return;
+    var STYLE_ID = 'vds-panel-look';
+    if (document.getElementById(STYLE_ID)) return;
+    var css = [
+      '.vds-panel{border:1px solid #e6edf3;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin:14px 0;}',
+      '.vds-panel .vds-title{font-weight:700;color:#5b7083;padding:10px 14px;border-bottom:1px solid #eef2f6;}',
+      '.vds-kv{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;}',
+      '.vds-kv-label{color:#5b7083;} .vds-kv-value{font-weight:600;color:#111111;}'
+    ].join('');
+    var st = document.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent = css;
+    document.head.appendChild(st);
+  })();
+
+  /* 3) VISOR GLO3D (OPTIMIZADO PARA EVITAR MINIATURAS) */
+  (function glo3dEmbed() {
+    if (!isLotDetails) return;
+    var stock = '';
+
+    // Limpieza preventiva
+    document.querySelectorAll('script').forEach(function(s) {
+       if (s.src && (s.src.includes('glo3d') || s.src.includes('cloudfunctions')) && !s.innerHTML.includes('prettifyDates')) s.remove();
+    });
+
+    // BUSCADOR PATENTE
+    qsa('div,span,li,td,h1,h2,h3,p,b').some(function(el) {
+      var t = norm(el.textContent);
+      var m = t.match(/\b([A-Z]{4}\d{2}|[A-Z]{2}\d{4})\b/i);
+      if (m && m[1]) {
+         var found = m[1].toUpperCase();
+         if (['LOTE01', 'CASA01', 'AUTO01'].indexOf(found) === -1) {
+             stock = found;
+             return true;
+         }
+      }
+      return false;
+    });
+
+    if (!stock) return;
+
+    var viewerURL = 'https://glo3d.net/embed?stock=' + encodeURIComponent(stock);
+    if (document.getElementById('vds-glo3d')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'vds-glo3d';
+    wrap.style.cssText = 'margin: 0 0 20px 0; border: 1px solid #e6edf3; border-radius: 10px; overflow: hidden; background: #fff; width: 100%; min-width: 100%; position: relative;';
+    var height = window.innerWidth < 768 ? '400px' : '560px';
+    wrap.style.minHeight = height;
+
+    wrap.innerHTML =
+      '<iframe src="' + viewerURL + '" title="Visor 3D" ' +
+      ' style="width:100% !important; min-width: 100% !important; height:'+height+'; border:0; display:block;" ' +
+      ' allow="fullscreen; autoplay; accelerometer; gyroscope"></iframe>';
+
+    var host =
+      document.querySelector('#image-gallery') ||
+      document.querySelector('.lot-images') ||
+      document.querySelector('.listing-images') ||
+      document.querySelector('.flexslider') || 
+      document.querySelector('.box .box-body') ||
+      document.querySelector('.col-md-8');
+
+    if(host && host.parentNode) {
+        if (host.classList.contains('flexslider') || host.id === 'image-gallery') {
+            host.parentNode.insertBefore(wrap, host);
+        } else {
+            host.insertBefore(wrap, host.firstChild);
+        }
+    }
+  })();
+
+})();
+</script>

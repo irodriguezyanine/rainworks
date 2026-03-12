@@ -1,0 +1,378 @@
+<link rel="icon" type="image/png" href="https://vehiculoschocadosimages.blob.core.windows.net/assets/media/1693c255-ef9f-4286-b73e-5767171abc43.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  body { opacity: 0; visibility: hidden; transition: opacity 0.4s ease-in-out; }
+  body.vds-loaded { opacity: 1 !important; visibility: visible !important; }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 900; font-display: swap; src: local('Inter'), local('Inter-Regular'); }
+  :root {
+    --vds-fondo: #eef2f6;
+    --vds-texto: #3e3e3e;
+    --vds-acento: #4bc0f9; 
+    --vds-borde: #d6d9de;
+    --vds-focus: rgba(75, 192, 249, .35);
+    --vds-borde-acento: #ffc107;
+    --vds-sombra-acento: rgba(255, 193, 7, .5);
+    --logo-celeste: #00E0FF; 
+    --logo-amarillo: #FFEE00; 
+  }
+  html, body, .navbar, .btn, input, select, textarea, .panel, .card, .thumbnail {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
+  .navbar, .navbar-default, .topbar, header, .header {
+    background: var(--vds-fondo) !important;
+    border: none !important;
+    color: var(--vds-texto) !important;
+    margin-bottom: 0 !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    min-height: 42px !important;
+    transition: box-shadow .18s ease, backdrop-filter .18s ease;
+    position: relative; 
+  }
+  .navbar .nav>li>a { padding-top: 2px !important; padding-bottom: 2px !important; color: var(--vds-texto) !important; font-weight: 600; line-height: 1.2 !important; }
+  .navbar a:hover, .nav>li>a:hover { color: var(--vds-acento) !important; }
+  .navbar .navbar-nav>li>a { padding: 8px 10px !important; line-height: 22px !important; }
+  .navbar .navbar-brand, .navbar-header .navbar-brand, a.navbar-brand { 
+    display: flex !important; align-items: center; justify-content: center; color: var(--vds-acento) !important;
+  }
+  .navbar-brand .glyphicon, .navbar-brand .fa { display: block !important; color: var(--vds-acento) !important; font-size: 19px !important; }
+  .navbar-default .navbar-toggle .icon-bar { background-color: var(--vds-acento) !important; }
+  .navbar-default .navbar-toggle { border-color: transparent !important; }
+  #vdsCentralText {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10; pointer-events: none; white-space: nowrap;
+    font-family: 'Inter', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  }
+  .vds-main-title { font-weight: 900; font-style: normal; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
+  .vds-tagline { font-weight: 700; text-transform: uppercase; color: #444444; margin-top: 2px; letter-spacing: 0.5px; font-size: 9px; text-shadow: none; }
+  @media (min-width: 769px) { .vds-main-title { font-size: 28px; letter-spacing: -0.5px; } .vds-tagline { font-size: 10px; letter-spacing: 1.5px; } }
+  @media (max-width: 768px) { #vdsCentralText { top: 21px !important; } .vds-main-title { font-size: 20px; } .vds-tagline { font-size: 7px; } }
+  #vdsSecondaryBar { width: min(100%, 1500px); margin: 0 auto; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  #vdsSecondaryBar .vds-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  #vdsSecondaryBar .vds-inline-links { display: flex; align-items: center; gap: 14px; justify-content: flex-start; }
+  #vdsSecondaryBar .vds-inline-links a { color: var(--vds-texto) !important; font-weight: 600; white-space: nowrap; }
+  #vdsSecondaryBar .vds-inline-links a:hover { color: var(--vds-acento) !important; }
+  @keyframes vdsPulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  .cta-remate { color: #e74c3c !important; font-weight: 800 !important; letter-spacing: 0.3px; position: relative; transition: all 0.3s ease; animation: vdsPulse 2s infinite ease-in-out; }
+  .cta-remate:hover { animation-play-state: paused; transform: scale(1.08); }
+  #vdsSecondaryBar .vds-right { margin-left: auto; display: flex; align-items: center; gap: 0; flex-wrap: nowrap; }
+  #vdsSecondaryBar .vds-right .form-control, #vdsSecondaryBar .vds-right input[type="text"], #vdsSecondaryBar .vds-right input[type="search"] {
+    height: 34px !important; line-height: 34px !important; padding: 0 10px !important; color: #111 !important; background: #fff !important;
+    border: 1px solid var(--vds-borde) !important; border-radius: 999px 0 0 999px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .04) !important; max-width: 42vw; outline: none !important;
+  }
+  #vdsSecondaryBar .vds-right .form-control:focus, #vdsSecondaryBar .vds-right input[type="text"]:focus, #vdsSecondaryBar .vds-right input[type="search"]:focus {
+    border-color: var(--vds-acento) !important; box-shadow: 0 0 0 3px var(--vds-focus) !important;
+  }
+  #vdsSecondaryBar .vds-right .btn, #vdsSecondaryBar .vds-right button, #vdsSecondaryBar .vds-right input[type="submit"] {
+    height: 34px !important; background: var(--vds-acento) !important; color: #ffffff !important; font-weight: 700 !important; border: 1px solid var(--vds-borde) !important; border-left: none !important;
+    border-radius: 0 999px 999px 0 !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .04) !important; padding: 0 12px !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  }
+  .glyphicon-plus, .fa-plus { display: none !important; }
+  button:has(.glyphicon-plus), a.btn:has(.glyphicon-plus), button:has(.fa-plus), a.btn:has(.fa-plus) { display: none !important; }
+  .hide-plus-btn { display: none !important; }
+  #vdsHeroWrap { width: 100vw; margin: 8px 0 8px; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 0; }
+  .vds-hero { position: relative; width: 100%; left: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, .08); aspect-ratio: 1920/400; height: auto; background: #fff; }
+  .vds-hero a, .vds-hero img { display: block; width: 100%; height: 100%; }
+  .vds-hero img { object-fit: contain; object-position: center; background: #fff; }
+  .vds-hero__ctrl { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; z-index: 5; cursor: pointer; font-size: 22px; background: rgba(255, 255, 255, 0.25) !important; backdrop-filter: blur(3px); border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #111 !important; box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; padding-bottom: 2px; }
+  .vds-hero__ctrl--prev { left: 12px; } .vds-hero__ctrl--next { right: 12px; }
+  .vds-hero__ctrl:hover, .vds-hero__ctrl:focus { background: rgba(255, 255, 255, 0.6) !important; transform: translateY(-50%) scale(1.05); outline: none !important; }
+  .vds-hero__dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; pointer-events: none; }
+  .vds-hero__dot { pointer-events: auto; width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .6); border: 1px solid rgba(0, 0, 0, .15); }
+  .vds-hero__dot.is-active { background: var(--vds-acento); border-color: var(--vds-acento); }
+  .lot-card, .panel, .thumbnail, .card, .well { border: 2px solid var(--vds-borde-acento) !important; border-radius: 8px !important; box-shadow: 0 4px 12px var(--vds-sombra-acento) !important; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .lot-card:hover, .panel:hover, .thumbnail:hover, .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px var(--vds-sombra-acento) !important; border-color: var(--vds-borde-acento) !important; }
+  html { scroll-behavior: smooth; }
+  .navbar.is-scrolled { box-shadow: 0 6px 20px rgba(0, 0, 0, .08); backdrop-filter: saturate(120%) blur(2px); }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; will-change: opacity, transform; }
+  .reveal.is-in { opacity: 1; transform: none; }
+  img[data-skel] { background: linear-gradient(90deg, #f2f4f7 25%, #e9edf3 37%, #f2f4f7 63%); background-size: 400% 100%; animation: vdsSkel 1.2s infinite linear; }
+  @keyframes vdsSkel { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+  .only-mobile { display: none !important; }
+  @media (max-width: 768px) {
+    .navbar { padding-bottom: 0 !important; }
+    #vdsSecondaryBar { margin-top: 2px; }
+    #vdsSecondaryBar .vds-inline-links { display: none !important; }
+    #vdsSecondaryBar .vds-right .form-control, #vdsSecondaryBar .vds-right input[type="search"] { width: 58vw; max-width: 58vw; }
+    #vdsHeroWrap { margin: 8px 0 8px; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+    .vds-hero { aspect-ratio: 1920/400; border-radius: 8px; }
+    .only-mobile { display: block !important; } .only-desktop { display: none !important; }
+    .navbar-collapse .nav > li > a, .navbar-collapse .navbar-nav > li > a { color: var(--vds-texto) !important; padding: 10px 15px; display: block; }
+    .navbar-collapse .nav > li > a:hover, .navbar-collapse .navbar-nav > li > a:hover { color: var(--vds-acento) !important; background-color: rgba(0, 0, 0, 0.04) !important; }
+  }
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  const slides = [
+    { img: 'https://i.postimg.cc/5y6YDxyJ/PORTADA-2.jpg', href: '/' },
+    { img: 'https://i.postimg.cc/qkLWWzF3/portada-1-V3.jpg', href: '/' },
+    { img: 'https://i.postimg.cc/W3d9kbT2/portada-3-1-copia.jpg', href: '/?ViewFilter=Current' },
+    { img: 'https://i.postimg.cc/638Hv5ts/portada-3-2-copia.jpg', href: '/?ViewFilter=Current' }
+  ];
+
+  function mainContainer() {
+    return document.querySelector('.container') || document.body;
+  }
+
+  function isHome() {
+    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const query = window.location.search.toLowerCase();
+    return path === '' || path === '/' || path === '/index' || path === '/index.html' || (path === '' && query === '');
+  }
+
+  function preloadHeroImage() {
+    if (!isHome()) return;
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = slides[0].img;
+    document.head.appendChild(link);
+  }
+
+  function findSearchPieces() {
+    const input = document.querySelector('input[placeholder*="palabras" i]') ||
+                  document.querySelector('input[placeholder*="buscar" i]') ||
+                  document.querySelector('input[type="search"]');
+    if (!input) return null;
+    const row = input.closest('.row') || input.parentElement;
+    const all = Array.from((row || document).querySelectorAll('button, input[type="submit"], input[type="button"], a.btn, .glyphicon-plus, .fa-plus'));
+    let buscarBtn = all.find(b => /buscar/i.test((b.textContent || b.value || ''))) || (row || document).querySelector('button[type="submit"], input[type="submit"]');
+    let plusBtn = all.find(b => (b.textContent || '').trim() === '+' || b.classList?.contains('glyphicon-plus') || b.classList?.contains('fa-plus')) || (row || document).querySelector('.glyphicon-plus, .fa-plus');
+    if (plusBtn && !plusBtn.closest('button,a,input')) plusBtn = plusBtn.closest('button,a,input');
+    return { row, input, buscarBtn, plusBtn };
+  }
+
+  function findButtonsBlock() {
+    const labels = [/contact\s*center/i, /ver\s*video/i, /c[oó]mo\s*llegar/i];
+    const nodes = Array.from(document.querySelectorAll('a,button,input[type="button"],input[type="submit"]'))
+      .filter(n => labels.some(rx => rx.test((n.textContent || n.value || '').trim())));
+    if (nodes.length === 0) return null;
+    return nodes[0].closest('.row, .container, section, .panel, .box, div') || nodes[0].parentElement;
+  }
+
+  function injectCentralText() {
+    if (document.getElementById('vdsCentralText')) return;
+    const titleDiv = document.createElement('div');
+    titleDiv.id = 'vdsCentralText';
+    titleDiv.innerHTML = `
+        <div class="vds-main-title">
+            <span style="color:var(--logo-celeste)">VEDISA</span><span style="color:var(--logo-amarillo)">REMATES</span><span style="color:var(--logo-celeste)">.CL</span>
+        </div>
+        <div class="vds-tagline">MAXIMIZAR RECUPERO VEHICULAR</div>
+    `;
+    const navbar = document.querySelector('.navbar .container') || document.querySelector('.navbar');
+    if (navbar) navbar.prepend(titleDiv);
+  }
+
+  function buildSecondaryBar() {
+    const pieces = findSearchPieces();
+    if (!pieces) return null;
+    const { row, input, buscarBtn, plusBtn } = pieces;
+    let bar = document.getElementById('vdsSecondaryBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'vdsSecondaryBar';
+      bar.innerHTML = '<div class="vds-left"><div class="vds-inline-links"></div></div><div class="vds-right"></div>';
+      const anchor = row && row.parentElement ? row : mainContainer();
+      anchor.prepend(bar);
+    }
+    const inline = bar.querySelector('.vds-inline-links');
+    inline.innerHTML = '';
+    const wantTexts = [/^¿?c[oó]mo\s*participar\??$/i, /^cont[aá]ctenos$/i, /^acerca\s*de$/i, /^pago\s*con\s*tarjeta$/i, /^vender$/i];
+    Array.from(document.querySelectorAll('a')).forEach(a => {
+      const txt = (a.textContent || '').trim();
+      if (wantTexts.some(rx => rx.test(txt))) {
+        if (/^vender$/i.test(txt)) { a.textContent = '¡Remata Tu Auto!'; a.classList.add('cta-remate'); }
+        inline.appendChild(a);
+        const li = a.closest('li');
+        if (li) li.style.display = 'none';
+      }
+    });
+    if (!Array.from(inline.querySelectorAll('a')).some(a => /\/page\/ComoParticipar$/i.test((a.getAttribute('href') || '')))) {
+      const how = document.createElement('a'); how.href = 'https://www.vehiculoschocados.cl/page/ComoParticipar'; how.textContent = '¿Cómo participar?'; inline.appendChild(how);
+    }
+    if (!Array.from(inline.querySelectorAll('a')).some(a => /\/page\/Pago$/i.test((a.getAttribute('href') || '')))) {
+      const pay = document.createElement('a'); pay.href = 'https://www.vehiculoschocados.cl/page/Pago'; pay.textContent = 'Pago con Tarjeta'; inline.appendChild(pay);
+    }
+    if (!Array.from(inline.querySelectorAll('a')).some(a => /\/page\/Vender$/i.test((a.getAttribute('href') || '')))) {
+      const sell = document.createElement('a'); sell.href = 'https://www.vehiculoschocados.cl/page/Vender'; sell.textContent = '¡Remata Tu Auto!'; sell.classList.add('cta-remate'); inline.appendChild(sell);
+    }
+    const right = bar.querySelector('.vds-right');
+    right.innerHTML = '';
+    if (input) {
+      input.type = 'search';
+      if (!input.placeholder || !input.placeholder.trim()) input.placeholder = 'Buscar vehículos, marcas, lotes…';
+      input.setAttribute('aria-label', 'Buscar vehículos');
+      right.appendChild(input);
+    }
+    if (buscarBtn) right.appendChild(buscarBtn);
+    if (plusBtn && plusBtn !== buscarBtn) plusBtn.style.display = 'none';
+    if (row && !row.querySelector('input[type="search"]')) row.style.display = 'none';
+    return bar;
+  }
+
+  function attemptMobileSync() {
+    const allUls = document.querySelectorAll('.navbar-collapse ul, .navbar ul');
+    let targetUL = null;
+    for (let i = 0; i < allUls.length; i++) {
+      const t = (allUls[i].textContent || '').toLowerCase();
+      if (t.includes('inicia') || t.includes('registrarse') || t.includes('sesion')) { targetUL = allUls[i]; break; }
+    }
+    if (!targetUL) return;
+    if (targetUL.querySelector('a[href*="page/ComoParticipar"]')) return;
+    const labels = [
+      { rx: /^¿?c[oó]mo\s*participar\??$/i, label: '¿Cómo participar?' },
+      { rx: /^pago\s*con\s*tarjeta$/i, label: 'Pago con Tarjeta' },
+      { rx: /remata|vender/i, label: '¡Remata Tu Auto!' },
+      { rx: /^cont[aá]ctenos$/i, label: 'Contáctenos' },
+      { rx: /^acerca\s*de$/i, label: 'Acerca de' }
+    ];
+    Array.from(targetUL.querySelectorAll('li a')).forEach(el => {
+      const txt = (el.textContent || '').trim();
+      if (labels.some(l => l.rx.test(txt))) { const li = el.closest('li'); if (li) li.remove(); }
+    });
+    const allLinks = Array.from(document.querySelectorAll('a'));
+    labels.forEach(item => {
+      const found = allLinks.find(link => item.rx.test((link.textContent || '').trim()));
+      if (found) {
+        const li = document.createElement('li'); li.className = 'only-mobile';
+        const newLink = document.createElement('a'); newLink.href = found.href; newLink.textContent = item.label;
+        if (/remata/i.test(item.label)) { newLink.style.color = '#e74c3c'; newLink.style.fontWeight = 'bold'; }
+        li.appendChild(newLink); targetUL.appendChild(li);
+      }
+    });
+  }
+
+  function hidePlusButtonEverywhere() {
+    document.querySelectorAll('.glyphicon-plus, .fa-plus').forEach(ic => {
+      const wrap = ic.closest('button, a.btn, input, .btn');
+      if (wrap) { wrap.classList.add('hide-plus-btn'); } else { ic.style.display = 'none'; }
+    });
+    Array.from(document.querySelectorAll('button, a.btn, input[type="button"], input[type="submit"]')).forEach(el => {
+      const t = (el.textContent || el.value || '').trim();
+      if (t === '+' || /b[uú]squeda\s*avanzada/i.test(t)) { el.classList.add('hide-plus-btn'); }
+    });
+  }
+
+  function createCarousel(bar) {
+    if (!isHome()) return;
+    if (document.getElementById('vdsHeroWrap')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'vdsHeroWrap';
+    wrap.innerHTML = '<div class="vds-hero" id="vdsHero"><button class="vds-hero__ctrl vds-hero__ctrl--prev" type="button" aria-label="Anterior">‹</button><button class="vds-hero__ctrl vds-hero__ctrl--next" type="button" aria-label="Siguiente">›</button><div class="vds-hero__dots" id="vdsHeroDots"></div></div>';
+    const buttonsBlock = findButtonsBlock();
+    if (buttonsBlock && buttonsBlock.parentElement) {
+      buttonsBlock.parentElement.insertBefore(wrap, buttonsBlock);
+    } else if (bar && bar.parentElement) {
+      bar.insertAdjacentElement('afterend', wrap);
+    } else {
+      const nb = document.querySelector('.navbar');
+      (nb && nb.parentElement ? nb.parentElement.insertBefore(wrap, nb.nextSibling) : document.body.prepend(wrap));
+    }
+    const hero = document.getElementById('vdsHero');
+    const dots = document.getElementById('vdsHeroDots');
+    let idx = 0, timer = null, startX = null;
+    function render() {
+      hero.querySelectorAll('a.vds-hero__link').forEach(a => a.remove());
+      const s = slides[idx];
+      const a = document.createElement('a');
+      a.className = 'vds-hero__link';
+      a.href = s.href;
+      a.innerHTML = '<img src="' + s.img + '" alt="Banner VEDISA ' + (idx + 1) + '">';
+      hero.insertBefore(a, dots);
+      dots.innerHTML = '';
+      slides.forEach((_, i) => {
+        const d = document.createElement('span');
+        d.className = 'vds-hero__dot' + (i === idx ? ' is-active' : '');
+        d.onclick = () => { idx = i; restart(); };
+        dots.appendChild(d);
+      });
+    }
+    function next() { idx = (idx + 1) % slides.length; render(); }
+    function prev() { idx = (idx - 1 + slides.length) % slides.length; render(); }
+    function restart() { render(); clearInterval(timer); timer = setInterval(next, 6000); }
+    hero.querySelector('.vds-hero__ctrl--next').onclick = () => { next(); restart(); };
+    hero.querySelector('.vds-hero__ctrl--prev').onclick = () => { prev(); restart(); };
+    hero.onmouseenter = () => clearInterval(timer);
+    hero.onmouseleave = () => timer = setInterval(next, 6000);
+    hero.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', e => {
+      if (startX == null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); restart(); }
+      startX = null;
+    }, { passive: true });
+    restart();
+  }
+
+  function initScrollEffects() {
+    const nb = document.querySelector('.navbar') || document.querySelector('header');
+    if (!nb) return;
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function() {
+        nb.classList.toggle('is-scrolled', window.scrollY > 24);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initRevealEffects() {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+    const nodes = document.querySelectorAll('.panel, .thumbnail, .card, .lot-card, .box, .well, .list-group');
+    nodes.forEach(function(n) {
+      if (!n.closest('#vdsHeroWrap') && !n.closest('[id*="glo" i],[class*="glo" i]')) {
+        n.classList.add('reveal');
+        io.observe(n);
+      }
+    });
+  }
+
+  function revealSite() {
+    document.body.classList.add('vds-loaded');
+  }
+
+  function MainInit() {
+    preloadHeroImage();
+    injectCentralText();
+    const bar = buildSecondaryBar();
+    createCarousel(bar);
+    hidePlusButtonEverywhere();
+    attemptMobileSync();
+    let checks = 0;
+    const interval = setInterval(function() {
+      attemptMobileSync();
+      injectCentralText();
+      checks++;
+      if (checks > 10) clearInterval(interval);
+    }, 500);
+    initScrollEffects();
+    initRevealEffects();
+    setTimeout(revealSite, 50);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', MainInit);
+  } else {
+    MainInit();
+  }
+  setTimeout(revealSite, 3000);
+})();
+</script>

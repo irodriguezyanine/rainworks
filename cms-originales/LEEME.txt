@@ -1,0 +1,29 @@
+CMS ORIGINALES — ANTES DE CUALQUIER MODIFICACIÓN
+=================================================
+
+Esta carpeta contiene los archivos CMS tal como estaban antes de aplicar
+las mejoras (Contact Us, Closed Auction Event, Site Header, Header Scripts, robots.txt).
+
+- No modificar. Usar solo como respaldo o referencia.
+- Para pegar en Rainworks los contenidos NUEVOS/MEJORADOS, usar la carpeta:
+  cms-modificados
+
+Archivos en esta carpeta (originales):
+  closed-auction-event.html
+  contact-us.html
+  footer-scripts.html
+  header-scripts.html
+  help.html
+  hidden-event-not-viewable.html
+  homepage-announcement.html
+  lot-not-viewable.html
+  registration-copy.html
+  robots.txt
+  sign-in-copy.html
+  site-footer.html
+  site-header.html
+  sobre-nosotros.html
+  social-networking-scripts.html
+  terms-and-conditions.html
+  user-verification-copy.html
+  (+ README en custom-content si existe)

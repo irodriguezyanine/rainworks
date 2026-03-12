@@ -1,0 +1,16 @@
+CMS MODIFICADOS / NUEVOS — CON MEJORAS APLICADAS
+=================================================
+
+Esta carpeta contiene TODOS los archivos CMS. Los que tienen mejoras son estos 5:
+
+  1. contact-us.html          → Contenedor #vds-hs-form + script con https://
+  2. closed-auction-event.html → Botón "Volver a Remates" con href="/Events"
+  3. site-header.html         → type="button" en botón del video
+  4. header-scripts.html      → Menos polling, sin setTimeout(revealSite, 3000)
+  5. robots.txt               → User-agent: * (mayúscula)
+
+El resto de archivos es idéntico a la carpeta cms-originales.
+
+- Para copiar en Rainworks: abre cada archivo, Ctrl+A, Ctrl+C, pega en la página
+  correspondiente del CMS (ver COPIAR-EN-RAINWORKS.md en la raíz del proyecto).
+- Los originales (sin cambios) están en la carpeta: cms-originales

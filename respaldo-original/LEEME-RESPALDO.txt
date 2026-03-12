@@ -1,0 +1,12 @@
+RESPALDO PERMANENTE DE LOS ARCHIVOS CMS ORIGINALES
+==================================================
+
+Esta carpeta (respaldo-original/cms/) contiene una copia exacta de los archivos
+CMS de Vedisa Remates / Rainworks ANTES de aplicar las mejoras recomendadas.
+
+- NO modificar estos archivos.
+- Si necesitas recuperar el contenido original, cópialo desde aquí.
+- Los archivos MEJORADOS (para copiar en Rainworks) están en la carpeta cms/
+  del proyecto, con las correcciones aplicadas.
+
+Fecha del respaldo: generado al solicitar "códigos completos con mejoras".

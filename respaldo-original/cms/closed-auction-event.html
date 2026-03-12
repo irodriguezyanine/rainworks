@@ -1,0 +1,85 @@
+<style type="text/css">:root {
+    --vds-acento: #4bc0f9;
+    --vds-texto: #2e2e2e;
+    --vds-fondo: #f8fafc;
+  }
+
+  .vds-paycard {
+    max-width: 820px;
+    margin: 30px auto;
+    background: var(--vds-fondo);
+    border: 2px solid #ffc107;
+    border-radius: 14px;
+    padding: 32px 28px;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--vds-texto);
+    box-shadow: 0 6px 24px rgba(255, 193, 7, 0.4);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .vds-paycard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.6);
+  }
+
+  .vds-paycard h1 {
+    color: #053247;
+    font-weight: 800;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .vds-paycard p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 10px 0;
+  }
+
+  .vds-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: all .2s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+  }
+
+  .vds-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+  }
+
+  .vds-btn--wa {
+    background: #25D366;
+    color: #fff;
+    border: none;
+  }
+
+  .vds-btn--pay {
+    background: var(--vds-acento);
+    color: #053247;
+    border: 1px solid #b9e6fb;
+  }
+
+  .vds-btnwrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 22px;
+  }
+</style>
+<div class="vds-paycard">
+<h1>🔨 Remate Finalizado</h1>
+
+<p style="text-align: center; font-size: 1.1rem; line-height: 1.7;">Este evento de remate ha concluido.</p>
+
+<p style="text-align: center;">Agradecemos tu participación.</p>
+
+<div class="vds-btnwrap"><a aria-label="Volver a los remates" class="vds-btn vds-btn--pay" href="#" target="_self">Volver a Remates </a></div>
+</div>

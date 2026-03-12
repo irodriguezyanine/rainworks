@@ -1,0 +1,81 @@
+<style type="text/css">@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&display=swap');
+
+  .hero-shine {
+    text-align: center;
+    margin: 30px 0;
+    font-family: 'Inter', sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+    border-radius: 12px;
+    overflow: hidden; 
+  }
+
+  /* =========================================
+     ESTILOS DEL TITULAR (H2)
+     ========================================= */
+  .shine-title {
+    font-weight: 800;
+    font-size: clamp(24px, 5vw, 40px);
+    margin: 0 0 10px;
+    line-height: 1.2;
+    
+    /* 1. EFECTO DE COLOR: Brillo Metálico */
+    background: linear-gradient(to right, #4bc0f9 0%, #1e3c72 10%, #4bc0f9 20%);
+    background-position: 0;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: shine 6s infinite linear;
+    
+    /* 2. EFECTO DE APARICIÓN: Slide Up Suave */
+    opacity: 0;
+    transform: translateY(30px);
+    
+    /* MODIFICADO: Duración lenta (1.5 segundos) y un pequeño retraso inicial (0.4s) */
+    animation: slideUpFade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.4s; 
+  }
+
+  /* =========================================
+     ESTILOS DEL SUBTÍTULO (H3)
+     ========================================= */
+  .shine-subtitle {
+    color: #7f8c8d; 
+    font-weight: 400;
+    font-size: clamp(16px, 3vw, 19px);
+    margin: 0;
+
+    /* 3. EFECTO DE APARICIÓN: Slide Up Suave con Retraso */
+    opacity: 0;
+    transform: translateY(20px);
+    
+    /* MODIFICADO: Duración lenta (1.5 segundos) y un retraso aún mayor (1.2s) */
+    animation: slideUpFade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 1.2s; 
+  }
+
+  /* =========================================
+     KEYFRAMES
+     ========================================= */
+  
+  /* Animación del color (Brillo Metálico) */
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+
+  /* Animación de la aparición (Slide Up y Fade In) */
+  @keyframes slideUpFade {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+<div class="hero-shine">
+<h2 class="shine-title">Bienvenidos al portal líder en subastas de vehículos siniestrados</h2>
+
+<h3 class="shine-subtitle">Participa fácilmente: regístrate y asegura tu garantía para comenzar a ofertar.</h3>
+</div>
